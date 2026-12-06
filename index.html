@@ -328,7 +328,7 @@ footer { color: var(--muted); font-size: 0.9rem; }
           </section>
         </div>
       </li>
-      <li class="session todo">
+      <li class="session">
         <span class="num">3</span>
         <div class="body">
           <p class="when" data-session="3"><time>Sun, Nov 1</time><span class="status">Not yet held</span></p>
@@ -338,7 +338,11 @@ footer { color: var(--muted); font-size: 0.9rem; }
             <a class="ref" href="https://www.biblegateway.com/passage/?search=1+Timothy+2&amp;version=ESV" target="_blank" rel="noopener">1 Tim 2</a>
             <a class="ref" href="https://www.biblegateway.com/passage/?search=1+Corinthians+14%3A26-40&amp;version=ESV" target="_blank" rel="noopener">1 Cor 14:26–40</a>
           </div>
-          <p class="pending">Materials coming soon</p>
+          <div class="mats">
+            <a href="materials/session-3/student-handout.pdf" target="_blank" rel="noopener">Student handout (PDF)</a>
+            <a href="materials/session-3/slides.pdf" target="_blank" rel="noopener">Slides (PDF)</a>
+            <a class="leader" href="materials/session-3/leader-guide.pdf" target="_blank" rel="noopener">Leader guide (PDF)</a>
+          </div>
           <section class="comments" data-session="3" aria-labelledby="c3-h">
             <div class="c-head">
               <h4 id="c3-h">Comments <span class="c-count" data-count></span></h4>
@@ -465,7 +469,7 @@ footer { color: var(--muted); font-size: 0.9rem; }
    Add any 1st/3rd Sunday the group is NOT meeting, as "YYYY-MM-DD".
    Example: var SKIP = ["2026-12-20", "2027-04-04"];
    ============================================================ */
-var SKIP = ["2026-10-18"];  // Session 2 moved from Oct 18 to Nov 1
+var SKIP = ["2026-10-18", "2026-11-15"];  // Session 2 moved from Oct 18 to Nov 1; Session 3 moved from Nov 15 to Dec 6
 
 /* First session of the series. Each later session takes the next
    1st or 3rd Sunday that isn't in SKIP. */

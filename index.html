@@ -477,6 +477,10 @@ var SKIP = ["2026-10-18", "2026-11-15"];  // Session 2 moved from Oct 18 to Nov 
 var SERIES_START = "2026-10-04";
 var SESSION_COUNT = 6;
 
+/* Sessions that take more than one meeting: session number → extra meetings.
+   Session 3 ran over two meetings (Dec 6 and Dec 20), so later sessions shift back one. */
+var EXTRA_MEETINGS = { 3: 1 };
+
 (function () {
   function iso(d) {
     var m = String(d.getMonth() + 1).padStart(2, "0");
@@ -520,16 +524,28 @@ var SESSION_COUNT = 6;
 
   // Session dates and status
   var p = SERIES_START.split("-");
-  var sessionDates = meetings(new Date(+p[0], +p[1] - 1, +p[2]), SESSION_COUNT);
+  var total = SESSION_COUNT;
+  for (var k in EXTRA_MEETINGS) total += EXTRA_MEETINGS[k];
+  var allDates = meetings(new Date(+p[0], +p[1] - 1, +p[2]), total);
+  var sessionDates = [], pos = 0;
+  for (var s = 1; s <= SESSION_COUNT; s++) {
+    var n = 1 + (EXTRA_MEETINGS[s] || 0);
+    sessionDates.push(allDates.slice(pos, pos + n));
+    pos += n;
+  }
   var nextMarked = false;
-  sessionDates.forEach(function (d, i) {
+  sessionDates.forEach(function (ds, i) {
     var el = document.querySelector('.when[data-session="' + (i + 1) + '"]');
-    if (!el) return;
+    if (!el || !ds.length) return;
     var t = el.querySelector("time"), st = el.querySelector(".status");
-    t.textContent = d.toLocaleDateString("en-US", long);
+    var d = ds[0], last = ds[ds.length - 1];
+    t.textContent = d.toLocaleDateString("en-US", long) + ds.slice(1).map(function (x) {
+      return " & " + x.toLocaleDateString("en-US", short);
+    }).join("");
     t.setAttribute("datetime", iso(d));
-    if (d < today) { st.textContent = "Held"; st.className = "status held"; }
-    else if (iso(d) === iso(today)) { st.textContent = "Today"; st.className = "status next"; nextMarked = true; }
+    var isToday = ds.some(function (x) { return iso(x) === iso(today); });
+    if (isToday) { st.textContent = "Today"; st.className = "status next"; nextMarked = true; }
+    else if (last < today) { st.textContent = "Held"; st.className = "status held"; }
     else if (!nextMarked) { st.textContent = "Next up · not yet held"; st.className = "status next"; nextMarked = true; }
     else { st.textContent = "Not yet held"; st.className = "status"; }
   });
